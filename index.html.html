@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natália, quer casar comigo?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14070d;--bg2:#2e0f1e;--rose:#e8a0b4;--deep:#d4577d;--gold:#e6c38a;--text:#f7e9ee;--soft:#d9b8c3;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14070d;--text:#f7e9ee}}
+:root[data-theme="dark"]{--bg:#14070d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;line-height:1.7;overflow-x:hidden}
+body.lock{overflow:hidden;height:100%}
+#stars,#cf{position:fixed;inset:0;pointer-events:none}
+#stars{z-index:0}#cf{z-index:50}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.45;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--deep),var(--gold));z-index:40}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12vh 1.5rem}
+.card{max-width:680px;width:100%}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);line-height:1.15}
+h1{font-size:clamp(3.4rem,13vw,6.5rem)}
+h2{font-size:clamp(2.5rem,8vw,3.8rem);margin-bottom:1.2rem}
+p{margin-bottom:1rem}
+.sub{font-style:italic;color:var(--soft);font-size:1.4rem}
+.rv{opacity:0;transform:translateY(34px);transition:all 1.2s ease}
+.rv.on{opacity:1;transform:none}
+.big{font-size:3.2rem;color:var(--rose);animation:beat 1.6s infinite;display:inline-block}
+@keyframes beat{50%{transform:scale(1.18)}}
+.arrow{margin-top:2.5rem;color:var(--gold);font-size:1.1rem;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+button{font-family:inherit;font-size:1.5rem;padding:.9rem 2.4rem;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(135deg,#d4577d,#e8a0b4);color:#2a0e1b;font-weight:600;box-shadow:0 0 30px rgba(232,160,180,.45);margin:.5rem}
+button.alt{background:transparent;color:var(--soft);border:1px solid var(--soft);box-shadow:none;font-size:1.1rem}
+/* capa */
+#cover{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#3a1226,#14070d);transition:opacity 1.4s,visibility 1.4s;text-align:center;padding:1.5rem}
+#cover.gone{opacity:0;visibility:hidden}
+.env{font-size:5rem;animation:beat 1.8s infinite}
+/* carta */
+.letter{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(230,195,138,.35);border-radius:18px;padding:2rem 1.6rem;text-align:left;box-shadow:0 10px 50px rgba(0,0,0,.4)}
+.letter p{text-indent:1.5rem}
+.sig{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--gold);text-align:right;text-indent:0!important}
+/* timeline */
+.tl{position:relative;text-align:left;padding-left:2.2rem;margin-top:1rem}
+.tl:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--deep),var(--gold))}
+.ev{position:relative;margin-bottom:2rem}
+.ev:before{content:"♥";position:absolute;left:-2.2rem;top:-.1rem;color:var(--rose);font-size:1.1rem;background:var(--bg);width:18px;text-align:center}
+.ev b{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);font-size:1.9rem;display:block;line-height:1.2}
+.ev p{margin:0;color:var(--soft)}
+/* tatuagens */
+.ink{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
+.tat{border:1px solid var(--gold);border-radius:14px;padding:1rem 1.6rem;min-width:200px}
+.tat em{display:block;color:var(--soft);font-size:1rem}
+.tat strong{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.6rem;color:var(--rose)}
+/* grafico */
+svg{max-width:100%;height:auto}
+#line{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 3.5s ease}
+.on #line{stroke-dashoffset:0}
+.num{font-family:'Great Vibes',cursive;font-size:4rem;color:var(--rose)}
+/* motivos */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1rem}
+.fl{perspective:800px;height:150px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.fl.f .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:.8rem;font-size:1.05rem;line-height:1.35}
+.fa{background:linear-gradient(135deg,#4a1730,#2e0f1e);border:1px solid var(--gold);color:var(--gold);font-size:2.2rem}
+.fb{background:var(--rose);color:#2a0e1b;transform:rotateY(180deg);font-weight:600}
+/* votos */
+.vow{list-style:none;padding:0;text-align:left}
+.vow li{padding:.8rem 0 .8rem 2rem;position:relative;border-bottom:1px solid rgba(230,195,138,.2)}
+.vow li:before{content:"♥";position:absolute;left:0;color:var(--rose)}
+/* anel */
+.ring{font-size:4.5rem;filter:drop-shadow(0 0 18px #e6c38a);animation:beat 2s infinite;display:inline-block}
+#yes{display:none}
+#yes h2{font-size:clamp(3.2rem,12vw,5.2rem)}
+</style>
+</head>
+<body class="lock">
+<canvas id="stars"></canvas><canvas id="cf"></canvas><div id="hearts"></div><div id="bar"></div>
+
+<div id="cover">
+<div class="env">💌</div>
+<h1 style="font-size:clamp(2.6rem,10vw,4.5rem)">Para Natália</h1>
+<p class="sub">Uma carta escrita com o coração</p>
+<button id="open">Abrir com carinho</button>
+</div>
+
+<section>
+<div class="card rv">
+<p class="sub">Para a mulher da minha vida</p>
+<h1>Natália</h1>
+<p class="sub">Eu tenho algo muito importante para te dizer…</p>
+<div class="arrow">role devagar ↓</div>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<h2>Minha carta para você</h2>
+<div class="letter">
+<p>Meu amor,</p>
+<p>Eu poderia escrever mil páginas e ainda assim não caberia tudo o que você significa para mim. Desde o começo, algo em você me trouxe paz. Foi no seu olhar que encontrei o meu lugar no mundo.</p>
+<p>Você é minha companheira, minha melhor amiga, meu lar e a mãe do meu filho. Eu te amo mais do que as palavras conseguem dizer, e a cada dia que passa, esse amor só cresce.</p>
+<p>Leia com calma. Cada pedacinho desta página é para você.</p>
+<p class="sig">Seu para sempre ♥</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<h2>A nossa história</h2>
+<div class="tl">
+<div class="ev"><b>Quando tudo começou</b><p>Dois destinos se cruzaram, e eu soube que a minha vida nunca mais seria a mesma.</p></div>
+<div class="ev"><b>Quando escolhemos um ao outro</b><p>Entre tantas possibilidades, eu escolhi você. E escolheria de novo, em todas as vidas.</p></div>
+<div class="ev"><b>Quando o Ravi Lucca chegou</b><p>Nosso maior milagre. Naquele dia o amor ganhou rosto, voz e um sorriso que nos derrete.</p></div>
+<div class="ev"><b>Quando as tempestades vieram</b><p>Passamos por dias difíceis, mas nunca soltamos as mãos. Cada prova nos ensinou a nos amar melhor.</p></div>
+<div class="ev"><b>Quando voltamos mais fortes</b><p>Do outro lado de tudo, estávamos ainda mais unidos. Nosso amor só aumentou.</p></div>
+<div class="ev"><b>Quando conquistamos a nossa casa</b><p>O lugar onde moram os nossos sonhos, as nossas risadas e o nosso filho crescendo.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<div class="big">♥</div>
+<h2>Ravi Lucca</h2>
+<p>Ver você ser mãe é ver o amor em sua forma mais pura. O Ravi tem o seu coração e a sua força, e é a prova viva de tudo o que construímos juntos.</p>
+<p>Cada abraço dele, cada sorriso, cada “mamã e “papa” me lembram por que valeu a pena enfrentar tudo.</p>
+<p class="sub">Tudo o que eu faço, faço por vocês.</p>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<h2>Escrito na pele, gravado na alma</h2>
+<div class="ink">
+<div class="tat"><em>Na minha pele</em><strong>... então se tornam uma só carne! Natália</strong></div>
+<div class="tat"><em>Na sua pele</em><strong>... então se tornam uma só carne! Wagner</strong></div>
+</div>
+<p>A gente não deixou o amor só nas palavras. Eu carrego o seu nome e você carrega o meu, porque sabemos que o que sentimos não é para um tempo. É para a vida inteira.</p>
+</div>
+</section>
+
+<section>
+<div class="card rv" id="gr">
+<h2>O nosso amor só aumenta</h2>
+<svg viewBox="0 0 400 200" aria-label="Gráfico do nosso amor crescendo">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d4577d"/><stop offset="1" stop-color="#e6c38a"/></linearGradient></defs>
+<path d="M20 180H380M20 20V180" stroke="#d9b8c3" stroke-opacity=".4" fill="none"/>
+<path id="line" d="M20 170C80 160 100 120 150 125S230 140 260 90 340 40 380 20" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+<text x="24" y="14" fill="#d9b8c3" font-size="11">amor</text>
+<text x="340" y="196" fill="#d9b8c3" font-size="11">tempo</text>
+</svg>
+<p class="sub">Nos dias bons e nos difíceis, a linha nunca parou de subir.</p>
+<div class="num" id="cnt">0</div>
+<p class="sub">vezes eu escolheria você, a cada dia</p>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<h2>Motivos para te amar</h2>
+<p class="sub">Toque nos corações para descobrir</p>
+<div class="grid" id="gd"></div>
+</div>
+</section>
+
+<section>
+<div class="card rv">
+<h2>Minhas promessas</h2>
+<ul class="vow">
+<li>Prometo te escolher todos os dias, inclusive nos dias difíceis.</li>
+<li>Prometo cuidar de você, do Ravi e da nossa casa com todo o meu coração.</li>
+<li>Prometo ser seu parceiro nos sonhos, nas lutas e nas vitórias.</li>
+<li>Prometo te amar hoje mais do que ontem, e amanhã mais do que hoje.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="card rv" id="ask">
+<div class="ring">💍</div>
+<h1>Natália, quer casar comigo?</h1>
+<p class="sub" style="margin:1rem 0 2rem">Com todo o amor do mundo, hoje e para sempre.</p>
+<button id="sim">Sim, eu aceito! 💍</button>
+<button id="nao" class="alt">Deixa eu pensar…</button>
+</div>
+<div class="card" id="yes">
+<div class="big">💖</div>
+<h2>Ela disse SIM!</h2>
+<p>Natália, você acaba de me fazer o homem mais feliz do mundo.</p>
+<p>Eu, você e o Ravi Lucca. A nossa casa, o nosso amor, a nossa família. Esse é só o começo do nosso para sempre.</p>
+<p class="sub">Te amo, minha esposa, minha vida, meu tudo.</p>
+</div>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* estrelas */
+var sc=$('stars'),sx=sc.getContext('2d'),S=[];
+function rs(){sc.width=innerWidth;sc.height=innerHeight;S=[];for(var i=0;i<90;i++)S.push({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.5+.3,p:Math.random()*6})}
+rs();addEventListener('resize',rs);
+(function st(t){sx.clearRect(0,0,sc.width,sc.height);S.forEach(function(s){sx.globalAlpha=.3+.7*Math.abs(Math.sin(t/1200+s.p));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()});requestAnimationFrame(st)})(0);
+/* coracoes */
+var hc=$('hearts');
+setInterval(function(){var e=document.createElement('div');e.className='h';e.textContent=['♥','♡','❤'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(12+Math.random()*22)+'px';e.style.animationDuration=(7+Math.random()*7)+'s';hc.appendChild(e);setTimeout(function(){e.remove()},15000)},650);
+/* abrir capa */
+$('open').addEventListener('click',function(){$('cover').classList.add('gone');document.body.classList.remove('lock');window.scrollTo(0,0)});
+/* revelar */
+var cnt=false;
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');if(x.target.id==='gr'&&!cnt){cnt=true;var n=0,t=setInterval(function(){n+=Math.ceil((1000000-n)/18);$('cnt').textContent=n.toLocaleString('pt-BR');if(n>=1000000){clearInterval(t);$('cnt').textContent='infinitas'}},90)}}})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* progresso */
+addEventListener('scroll',function(){var h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+/* motivos */
+var M=['Seu sorriso ilumina qualquer dia ruim','Sua força me inspira todos os dias','O jeito lindo que você é mãe','Você ficou comigo quando foi difícil','Seu abraço é o meu lugar seguro','Você acredita em nós','Com você, qualquer lugar vira lar','Porque você é você, simplesmente'];
+var gd=$('gd');
+M.forEach(function(m){var d=document.createElement('div');d.className='fl';d.innerHTML='<div class="fi"><div class="fa">♥</div><div class="fb">'+m+'</div></div>';d.addEventListener('click',function(){d.classList.toggle('f')});gd.appendChild(d)});
+/* nao foge */
+var nao=$('nao');
+function dodge(e){if(e&&e.preventDefault)e.preventDefault();nao.style.position='fixed';nao.style.left=(8+Math.random()*68)+'vw';nao.style.top=(10+Math.random()*75)+'vh'}
+nao.addEventListener('mouseover',dodge);nao.addEventListener('touchstart',dodge);nao.addEventListener('click',dodge);
+/* confete e fogos */
+var cv=$('cf'),cx=cv.getContext('2d'),P=[];
+function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
+var C=['#e8a0b4','#e6c38a','#d4577d','#ffffff'];
+function boom(x,y){for(var i=0;i<130;i++){var a=Math.random()*6.28,v=2+Math.random()*7;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,s:3+Math.random()*4,c:C[i%4],l:130+Math.random()*60})}}
+(function tk(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.99;p.l--;cx.globalAlpha=Math.min(1,p.l/50);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(tk)})();
+$('sim').addEventListener('click',function(){
+$('ask').style.display='none';nao.style.display='none';
+$('yes').style.display='block';$('yes').scrollIntoView({block:'center'});
+var n=0,f=setInterval(function(){boom(cv.width*(.15+Math.random()*.7),cv.height*(.15+Math.random()*.5));if(++n>14)clearInterval(f)},450);
+});
+})();
+</script>
+</body>
+</html>
